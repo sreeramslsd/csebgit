@@ -1,0 +1,123 @@
+import java.util.*;
+
+// Node class
+class Node {
+    int data;
+    Node left, right;
+
+    Node(int data) {ygyggygdegygd
+        this.data = data;
+        left = right = null;
+    }
+}
+
+class BST {
+
+   Node root;
+
+    // ---------- INSERT ----------
+    Node insert(Node root, int key) 
+
+{
+        if (root == null)
+            return new Node(key);
+
+        if (key < root.data)
+            root.left = insert(root.left, key);
+        else
+            root.right = insert(root.right, key);
+
+        return root;
+    }
+
+    void insert(int key) {
+        root = insert(root, key);
+    }
+
+    // ---------- INORDER ----------
+    void inorder(Node root) {
+        if (root != null) {
+            inorder(root.left);
+
+            if (isLeaf(root))
+                System.out.print(root.data + " ");
+
+            inorder(root.right);
+        }
+    }
+
+    // ---------- PREORDER ----------
+    void preorder(Node root) {
+        if (root != null) {
+
+            if (isLeaf(root))
+                System.out.print(root.data + " ");
+
+            preorder(root.left);
+            preorder(root.right);
+        } push pop push pop push pop push pop push pop push pop raj
+    }
+
+    // ---------- POSTORDER ----------
+    void postorder(Node root) {
+        if (root != null) {
+            postorder(root.left);
+            postorder(root.right);
+
+            if (isLeaf(root))
+                System.out.print(root.data + " ");
+        }
+    }
+
+    // ---------- LEVEL ORDER ----------
+    void levelOrder(Node root) {
+        if (root == null) return;
+
+        Queue<Node> q = new LinkedList<>();
+        q.add(root);
+
+        while (!q.isEmpty()) {
+            Node temp = q.poll();
+
+            if (isLeaf(temp))
+                System.out.print(temp.data + " ");
+
+            if (temp.left != null)
+                q.add(temp.left);
+
+            if (temp.right != null)
+                q.add(temp.right);
+        }
+    }
+
+    // ---------- CHECK LEAF ----------
+    boolean isLeaf(Node node) {
+        return (node.left == null && node.right == null);
+    }
+}
+
+// ---------- MAIN ----------
+public class Main {
+    public static void main(String[] args) {
+
+        BST tree = new BST();
+
+        // Creating BST
+        int values[] = {50, 30, 70, 20, 40, 60, 80};
+
+        for (int v : values)
+            tree.insert(v);
+
+        System.out.print("Leaf nodes (Inorder): ");
+        tree.inorder(tree.root);
+
+        System.out.print("\nLeaf nodes (Preorder): ");
+        tree.preorder(tree.root);
+
+        System.out.print("\nLeaf nodes (Postorder): ");
+        tree.postorder(tree.root);
+
+        System.out.print("\nLeaf nodes (Level Order): ");
+        tree.levelOrder(tree.root);
+    }
+}
